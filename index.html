@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="The Gilded Spoon - Experience culinary artistry in a refined setting with innovative dishes crafted from the freshest ingredients.">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="" />
+  <link rel="stylesheet" as="style" onload="this.rel='stylesheet'"
+    href="https://fonts.googleapis.com/css2?display=swap&amp;family=Noto+Serif%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900" />
+
+  <title>The Gilded Spoon | Fine Dining Experience</title>
+  <link rel="icon" type="image/x-icon" href="data:image/x-icon;base64," />
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#da610b',
+            secondary: '#493222',
+            accent: '#cba990',
+            dark: '#231810'
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-in-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'pulse-slow': 'pulse 3s infinite'
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' }
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .hover-scale {
+      transition: transform 0.3s ease;
+    }
+
+    .hover-scale:hover {
+      transform: scale(1.03);
+    }
+
+    .menu-item {
+      transition: all 0.3s ease;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .nav-link {
+      position: relative;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background-color: #da610b;
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .float-animation {
+      animation: float 5s ease-in-out infinite;
+    }
+
+    /* Back to top button visibility */
+    #back-to-top-button {
+      transition: opacity 0.3s, transform 0.3s;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    #back-to-top-button.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <div
+    class="relative flex size-full min-h-screen flex-col dark group/design-root overflow-x-hidden custom-cursor-area"
+    style='font-family: "Noto Serif", "Noto Sans", sans-serif; background-color: #493222;'>
+    <!-- Particle background for futuristic effect -->
+    <div class="particle-container"></div>
+
+    <div class="layout-container flex h-full grow flex-col">
+      <!-- Announcement Banner -->
+      <div class="bg-primary text-white text-center py-2 px-4 text-sm font-medium animate-fade-in">
+        <p>Special Summer Menu Now Available! <span class="underline ml-2 cursor-pointer">Learn More</span></p>
+      </div>
+
+      <header
+        class="sticky top-0 z-50 backdrop-blur-md bg-dark/95 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-secondary px-4 md:px-10 py-4">
+        <div class="flex items-center gap-4 text-white">
+          <div class="size-6 md:size-8 float-animation">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                fill="currentColor"></path>
+            </svg>
+          </div>
+          <h2 class="text-white text-lg md:text-xl font-bold leading-tight tracking-[-0.015em]">The Gilded Spoon</h2>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button class="md:hidden text-white" id="mobile-menu-button">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex flex-1 justify-end gap-8">
+          <div class="flex items-center gap-9">
+            <a class="nav-link text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+              href="#">Menu</a>
+            <a class="nav-link text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+              href="#">About</a>
+            <a class="nav-link text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+              href="#">Reservations</a>
+            <a class="nav-link text-white text-sm font-medium leading-normal hover:text-primary transition-colors"
+              href="#">Contact</a>
+          </div>
+          <button
+            class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-secondary hover:bg-secondary/90 text-white text-sm font-bold leading-normal tracking-[0.015em] transition-colors">
+            <span class="truncate">Book a Table</span>
+          </button>
+        </div>
+
+        <!-- Mobile Navigation (Hidden by default) -->
+        <div id="mobile-menu"
+          class="hidden absolute top-full left-0 right-0 bg-dark border-b border-secondary py-4 px-6 flex flex-col gap-4">
+          <a class="text-white text-base font-medium py-2 border-b border-secondary/30" href="#">Menu</a>
+          <a class="text-white text-base font-medium py-2 border-b border-secondary/30" href="#">About</a>
+          <a class="text-white text-base font-medium py-2 border-b border-secondary/30" href="#">Reservations</a>
+          <a class="text-white text-base font-medium py-2" href="#">Contact</a>
+          <button
+            class="mt-2 flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-4 bg-primary text-white text-base font-bold">
+            <span class="truncate">Book a Table</span>
+          </button>
+        </div>
+      </header>
+      <div class="px-4 md:px-10 lg:px-20 flex flex-1 justify-center py-5">
+        <div class="layout-content-container flex flex-col max-w-[1200px] flex-1">
+          <!-- Hero Section -->
+          <div class="@container hero-section">
+            <div class="p-0 md:p-4">
+              <div
+                class="relative flex min-h-[600px] flex-col gap-6 bg-cover bg-center bg-no-repeat rounded-none md:rounded-xl items-center justify-center p-8 overflow-hidden blur-in glass-effect"
+                style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuAPJt69yXQdLK85aDTLZvzj-SOR4Iue-g-PrnGW2a5mqRCaCFeIPGlSXE6jsj6oyQQfnZIM76no4IhukhCe6TEwyEICsF5KU25fjJQk3mT8CRGbSHNaSKABCz5j96rnuMzuB-2u69xa47cxKSZqva_LZmm-ELRr4seYXBYHqY_OgVWTjDR_Uqkk4aFAah2cos79zIse6-lAS2AOTfM3eali0fcPL0Fe_c8gqg6KlohkdQhNgUmIKmhprBSXTt3fI2y9lswa05dlgbbF");'>
+                <!-- Decorative Elements -->
+                <div
+                  class="absolute top-10 left-10 w-20 h-20 border-t-2 border-l-2 border-primary opacity-70 pulse-glow">
+                </div>
+                <div
+                  class="absolute bottom-10 right-10 w-20 h-20 border-b-2 border-r-2 border-primary opacity-70 pulse-glow">
+                </div>
+
+                <div class="flex flex-col gap-4 text-center max-w-3xl scale-in">
+                  <span class="text-primary font-medium tracking-widest uppercase text-sm shimmer-effect">Culinary
+                    Excellence Since 2010</span>
+                  <h1
+                    class="gradient-text text-4xl md:text-6xl font-black leading-tight tracking-[-0.033em] split-text-animation">
+                    The Gilded Spoon
+                  </h1>
+                  <div class="w-20 h-1 bg-primary mx-auto my-2 shimmer-effect"></div>
+                  <h2 class="text-white text-base md:text-xl font-normal leading-relaxed typewriter">
+                    Experience culinary artistry in a refined setting. Our menu features innovative dishes crafted with
+                    the freshest ingredients, offering a symphony of flavors
+                    that will tantalize your palate.
+                  </h2>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-4 mt-6">
+          <button
+            class="flex min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary hover:bg-primary/90 text-white text-base font-bold leading-normal tracking-[0.015em] transition-all futuristic-button hover-glow magnetic-effect">
+            <span class="truncate">View Menu</span>
+          </button>
+          <button
+            class="flex min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-transparent border-2 border-white hover:bg-white/10 text-white text-base font-bold leading-normal tracking-[0.015em] transition-all futuristic-button hover-glow magnetic-effect">
+            <span class="truncate">Make Reservation</span>
+          </button>
+          <button id="order-online-button"
+            class="flex min-w-[140px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary hover:bg-primary/90 text-white text-base font-bold leading-normal tracking-[0.015em] transition-all futuristic-button hover-glow magnetic-effect ml-4">
+            <span class="truncate">Order Online</span>
+          </button>
+                </div>
+
+                <!-- Scroll Indicator -->
+                <div
+                  class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-pulse-slow scroll-indicator">
+                  <span class="text-white text-xs mb-2">Scroll Down</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Featured Section -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-12 px-4">
+            <div
+              class="bg-secondary/30 rounded-lg p-6 text-center hover-lift futuristic-card reveal-on-scroll glass-effect neon-border">
+              <div class="w-16 h-16 mx-auto mb-4 text-primary pulse-glow">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M12 8v13m0-13V6a4 4 0 00-4-4H8.8a4 4 0 00-4 4v12h10.2zm-8 13a4 4 0 104 4h2a4 4 0 104-4m-6 4v-7.5" />
+                </svg>
+              </div>
+              <h3 class="text-white text-xl font-bold mb-2 gradient-text">Exquisite Cuisine</h3>
+              <p class="text-accent">Our award-winning chef creates dishes that blend traditional techniques with modern
+                innovation.</p>
+            </div>
+
+            <div
+              class="bg-secondary/30 rounded-lg p-6 text-center hover-lift futuristic-card reveal-on-scroll glass-effect neon-border stagger-2">
+              <div class="w-16 h-16 mx-auto mb-4 text-primary pulse-glow">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M21 15.5458C20.4771 15.5458 19.9542 15.6972 19.5 16C18.5917 16.6056 17.4083 16.6056 16.5 16C15.5917 15.3944 14.4083 15.3944 13.5 16C12.5917 16.6056 11.4083 16.6056 10.5 16C9.59167 15.3944 8.40833 15.3944 7.5 16C6.59167 16.6056 5.40833 16.6056 4.5 16C4.04584 15.6972 3.52292 15.5458 3 15.5458M21 10.5458C20.4771 10.5458 19.9542 10.6972 19.5 11C18.5917 11.6056 17.4083 11.6056 16.5 11C15.5917 10.3944 14.4083 10.3944 13.5 11C12.5917 11.6056 11.4083 11.6056 10.5 11C9.59167 10.3944 8.40833 10.3944 7.5 11C6.59167 11.6056 5.40833 11.6056 4.5 11C4.04584 10.6972 3.52292 10.5458 3 10.5458M21 5.54578C20.4771 5.54578 19.9542 5.69721 19.5 6C18.5917 6.60557 17.4083 6.60557 16.5 6C15.5917 5.39443 14.4083 5.39443 13.5 6C12.5917 6.60557 11.4083 6.60557 10.5 6C9.59167 5.39443 8.40833 5.39443 7.5 6C6.59167 6.60557 5.40833 6.60557 4.5 6C4.04584 5.69721 3.52292 5.54578 3 5.54578" />
+                </svg>
+              </div>
+              <h3 class="text-white text-xl font-bold mb-2 gradient-text">Elegant Atmosphere</h3>
+              <p class="text-accent">Immerse yourself in our sophisticated dining environment designed for comfort and
+                style.</p>
+            </div>
+
+            <div
+              class="bg-secondary/30 rounded-lg p-6 text-center hover-lift futuristic-card reveal-on-scroll glass-effect neon-border stagger-4">
+              <div class="w-16 h-16 mx-auto mb-4 text-primary pulse-glow">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M17.8 19.2L16 11L14.2 19.2M2.8 18C3.79411 18 4.6 17.1941 4.6 16.2C4.6 15.2059 3.79411 14.4 2.8 14.4C1.80589 14.4 1 15.2059 1 16.2C1 17.1941 1.80589 18 2.8 18ZM2.8 14.4V7.20001C2.8 6.20589 3.60589 5.40001 4.6 5.40001H7.3M14.2 5.40001H16.9C17.8941 5.40001 18.7 6.20589 18.7 7.20001V11M22.2 16.2C22.2 17.1941 21.3941 18 20.4 18C19.4059 18 18.6 17.1941 18.6 16.2C18.6 15.2059 19.4059 14.4 20.4 14.4C21.3941 14.4 22.2 15.2059 22.2 16.2Z" />
+                </svg>
+              </div>
+              <h3 class="text-white text-xl font-bold mb-2 gradient-text">Impeccable Service</h3>
+              <p class="text-accent">Our attentive staff ensures every detail of your dining experience exceeds
+                expectations.</p>
+            </div>
+          </div>
+          <!-- About Us Section -->
+          <div class="py-16 px-4 reveal-on-scroll">
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+              <div class="md:w-1/2 fade-slide-right reveal-on-scroll">
+                <span class="text-primary font-medium tracking-widest uppercase text-sm shimmer-effect">Our Story</span>
+                <h2
+                  class="gradient-text text-3xl md:text-4xl font-bold leading-tight tracking-[-0.015em] mb-4 split-text-animation">
+                  About Us</h2>
+                <div class="w-20 h-1 bg-primary mb-6 shimmer-effect"></div>
+                <p class="text-white text-base md:text-lg font-normal leading-relaxed mb-6 reveal-on-scroll stagger-2">
+                  At The Gilded Spoon, Chef Antoine Dubois brings his passion for gastronomy to life. With a philosophy
+                  rooted in sustainability and creativity, Antoine transforms
+                  seasonal ingredients into culinary masterpieces.
+                </p>
+                <p class="text-accent text-base md:text-lg font-normal leading-relaxed mb-8 reveal-on-scroll stagger-3">
+                  His dedication to excellence ensures an unforgettable dining experience, where every dish tells a
+                  story of flavor and
+                  artistry. Our restaurant has been recognized with multiple culinary awards, including the prestigious
+                  Golden Fork Award for culinary excellence.
+                </p>
+                <button class="flex items-center text-primary font-bold group magnetic-effect hover-glow">
+                  <span>Learn More About Our Chef</span>
+                  <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none"
+                    viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </div>
+              <div class="md:w-1/2 relative fade-slide-left reveal-on-scroll stagger-4">
+                <div class="rounded-lg overflow-hidden hover-expand image-reveal futuristic-card">
+                  <img
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjz1_HUh2jEBNKcFbb6pOaKhfPg7IucVT-ZvNVgPt2Yqnc29GYs3OkNvPbiOorP0CTd7xfzy7F_WiLLfOhj7hynoriGKFTSEJZS54lZGf5ZThJPQeRCD-YRC5h6-L7K-_l7B64XQkyCdHZ90v2bEzcqcDp_3IoZwwzGE2vhDXZwqa_OEFozNpR8QnMMcthYZFd1a54liZUiZgIJ8NHH_RRJyqyRdxCK366zNADyjTgo-9g2i5wDQ1lKMLGq8DlEzxWpxttpuks-dUn"
+                    alt="Chef Antoine preparing a dish" class="w-full h-auto rounded-lg" />
+                </div>
+                <div
+                  class="absolute -bottom-6 -left-6 bg-primary text-white p-4 rounded-lg shadow-lg neon-border pulse-glow">
+                  <p class="font-bold">15+ Years</p>
+                  <p class="text-sm">of Culinary Excellence</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Testimonials Section -->
+          <div class="py-16 px-4 bg-secondary/20 rounded-lg my-8 reveal-on-scroll">
+            <div class="text-center mb-12">
+              <span class="text-primary font-medium tracking-widest uppercase text-sm">What Our Guests Say</span>
+              <h2 class="text-white text-3xl md:text-4xl font-bold leading-tight tracking-[-0.015em] mt-2">Testimonials
+              </h2>
+              <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div class="bg-dark/50 p-6 rounded-lg border border-secondary hover-scale reveal-on-scroll">
+                <div class="flex items-center mb-4">
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                </div>
+                <p class="text-white italic mb-4">"An extraordinary dining experience! The flavors were exquisite and
+                  the presentation was a work of art. Chef Antoine's passion is evident in every bite."</p>
+                <div class="flex items-center">
+                  <p class="text-accent font-bold">Emily R.</p>
+                  <span class="mx-2 text-accent">•</span>
+                  <p class="text-accent">New York Times Food Critic</p>
+                </div>
+              </div>
+
+              <div class="bg-dark/50 p-6 rounded-lg border border-secondary hover-scale reveal-on-scroll stagger-2">
+                <div class="flex items-center mb-4">
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                </div>
+                <p class="text-white italic mb-4">"The Gilded Spoon exceeded all expectations. The service was
+                  impeccable, and the citrus-glazed salmon was the best I've ever tasted. A must-visit for any food
+                  enthusiast."</p>
+                <div class="flex items-center">
+                  <p class="text-accent font-bold">Michael T.</p>
+                  <span class="mx-2 text-accent">•</span>
+                  <p class="text-accent">Food & Wine Magazine</p>
+                </div>
+              </div>
+
+              <div class="bg-dark/50 p-6 rounded-lg border border-secondary hover-scale reveal-on-scroll stagger-3">
+                <div class="flex items-center mb-4">
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                  <div class="text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                    </svg>
+                  </div>
+                </div>
+                <p class="text-white italic mb-4">"From the moment we walked in, we were treated like royalty. The
+                  ambiance is perfect for a special occasion, and the chocolate raspberry tart is divine."</p>
+                <div class="flex items-center">
+                  <p class="text-accent font-bold">Sarah L.</p>
+                  <span class="mx-2 text-accent">•</span>
+                  <p class="text-accent">Culinary Influencer</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Menu Highlights Section -->
+          <div class="py-16 px-4 reveal-on-scroll">
+            <div class="text-center mb-12">
+              <span class="text-primary font-medium tracking-widest uppercase text-sm">Culinary Excellence</span>
+              <h2 class="text-white text-3xl md:text-4xl font-bold leading-tight tracking-[-0.015em] mt-2">Menu
+                Highlights</h2>
+              <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+              <p class="text-accent max-w-2xl mx-auto mt-4">Our seasonal menu features the finest ingredients,
+                thoughtfully prepared to create an unforgettable dining experience.</p>
+            </div>
+
+            <div
+              class="flex overflow-x-auto pb-6 [-ms-scrollbar-style:none] [scrollbar-width:none] [&amp;::-webkit-scrollbar]:hidden">
+              <div class="flex items-stretch gap-6">
+                <div class="flex flex-col gap-4 rounded-lg min-w-[300px] menu-item reveal-on-scroll">
+                  <div
+                    class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg flex flex-col relative overflow-hidden group"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuC-63grrA4O1pXVGVJiBZcOb8aNSC_J8C0vBQl0YDx_ev9aN9r7uAEowqsisL62nSKb1vFNk7O852AQtswC7AOX2EtvsYds0h3HhmYnLNkkw12eEjyLPcv7w2VblSaIqraXtsK9Wo9x38eRVZTymTBNvyIEgMeMuE0i893xJOfxrg__LWPD5PoUrolCCul1zPvW4gkpg7R-O9dGND8h7OZ8qM79X-_kjl86TbcI_1bsMmaYBvxcHQPkkdtKcwhtDy2oZ4lVrLbOLhjJ");'>
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                      <span class="text-white font-bold">Chef's Recommendation</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <p class="text-white text-xl font-medium leading-normal">Pan-Seared Scallops</p>
+                      <p class="text-primary font-bold">$32</p>
+                    </div>
+                    <p class="text-accent text-base font-normal leading-relaxed">Delicate scallops with a lemon-herb
+                      sauce, served with asparagus and cherry tomatoes.</p>
+                    <div class="flex items-center mt-3">
+                      <span class="text-xs px-2 py-1 bg-primary/20 text-primary rounded-full mr-2">Gluten-Free</span>
+                      <span class="text-xs px-2 py-1 bg-primary/20 text-primary rounded-full">Seafood</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-4 rounded-lg min-w-[300px] menu-item reveal-on-scroll stagger-2">
+                  <div
+                    class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg flex flex-col relative overflow-hidden group"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDjz1_HUh2jEBNKcFbb6pOaKhfPg7IucVT-ZvNVgPt2Yqnc29GYs3OkNvPbiOorP0CTd7xfzy7F_WiLLfOhj7hynoriGKFTSEJZS54lZGf5ZThJPQeRCD-YRC5h6-L7K-_l7B64XQkyCdHZ90v2bEzcqcDp_3IoZwwzGE2vhDXZwqa_OEFozNpR8QnMMcthYZFd1a54liZUiZgIJ8NHH_RRJyqyRdxCK366zNADyjTgo-9g2i5wDQ1lKMLGq8DlEzxWpxttpuks-dUn");'>
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                      <span class="text-white font-bold">Most Popular</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <p class="text-white text-xl font-medium leading-normal">Citrus-Glazed Salmon</p>
+                      <p class="text-primary font-bold">$28</p>
+                    </div>
+                    <p class="text-accent text-base font-normal leading-relaxed">Fresh salmon fillet glazed with citrus,
+                      accompanied by roasted potatoes and green beans.</p>
+                    <div class="flex items-center mt-3">
+                      <span class="text-xs px-2 py-1 bg-primary/20 text-primary rounded-full mr-2">Gluten-Free</span>
+                      <span class="text-xs px-2 py-1 bg-primary/20 text-primary rounded-full">Seafood</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-4 rounded-lg min-w-[300px] menu-item reveal-on-scroll stagger-3">
+                  <div
+                    class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg flex flex-col relative overflow-hidden group"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDg12IgxCM2yn2AMf15CnjdQUtlxY2rKzSUzCnnnvh1eKkCjjQY0Cn8daCY9oXvK6j5q3n9QAaB-NwcBzDuXREiDpunoZhlxUJG76AKauUkOZ-mXz1yAzaWsMOmqKJgGffhnTifa5SseZ0gyMrpxRawk4rGTU_ONa1wJokZeGxNFaerXA1v9OK_LhTi2lJhO2EOis_kS_TT1ikGaLbQEOmLNrAoCY9hzhdsdUQDL7K2rLAbcTprpE4AJVn6hXRPH5trss8a-OQrkga7");'>
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                      <span class="text-white font-bold">Dessert Favorite</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <p class="text-white text-xl font-medium leading-normal">Dark Chocolate Raspberry Tart</p>
+                      <p class="text-primary font-bold">$14</p>
+                    </div>
+                    <p class="text-accent text-base font-normal leading-relaxed">
+                      Rich dark chocolate tart with a raspberry swirl, topped with fresh berries and a dusting of cocoa
+                      powder.
+                    </p>
+                    <div class="flex items-center mt-3">
+                      <span class="text-xs px-2 py-1 bg-primary/20 text-primary rounded-full mr-2">Vegetarian</span>
+                      <span class="text-xs px-2 py-1 bg-primary/20 text-primary rounded-full">Contains Nuts</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col gap-4 rounded-lg min-w-[300px] menu-item reveal-on-scroll stagger-4">
+                  <div
+                    class="w-full bg-center bg-no-repeat aspect-[3/4] bg-cover rounded-lg flex flex-col relative overflow-hidden group"
+                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAPJt69yXQdLK85aDTLZvzj-SOR4Iue-g-PrnGW2a5mqRCaCFeIPGlSXE6jsj6oyQQfnZIM76no4IhukhCe6TEwyEICsF5KU25fjJQk3mT8CRGbSHNaSKABCz5j96rnuMzuB-2u69xa47cxKSZqva_LZmm-ELRr4seYXBYHqY_OgVWTjDR_Uqkk4aFAah2cos79zIse6-lAS2AOTfM3eali0fcPL0Fe_c8gqg6KlohkdQhNgUmIKmhprBSXTt3fI2y9lswa05dlgbbF");'>
+                    <div
+                      class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                      <span class="text-white font-bold">New Addition</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between items-center mb-2">
+                      <p class="text-white text-xl font-medium leading-normal">Truffle Risotto</p>
+                      <p class="text-primary font-bold">$26</p>
+                    </div>
+                    <p class="text-accent text-base font-normal leading-relaxed">
+                      Creamy Arborio rice with wild mushrooms, finished with black truffle and aged Parmesan.
+                    </p>
+                    <div class="flex items-center mt-3">
+                      <span class="text-xs px-2 py-1 bg-primary/20 text-primary rounded-full mr-2">Vegetarian</span>
+                      <span class="text-xs px-2 py-1 bg-primary/20 text-primary rounded-full">Signature Dish</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-center mt-8">
+              <button
+                class="flex min-w-[200px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-primary hover:bg-primary/90 text-white text-base font-bold leading-normal tracking-[0.015em] transition-all hover-scale">
+                <span class="truncate">View Full Menu</span>
+              </button>
+            </div>
+      </div>
+
+      <!-- Order Online Modal -->
+      <div id="order-online-modal" class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50">
+        <div class="bg-dark rounded-lg p-8 max-w-lg w-full relative">
+          <button id="order-modal-close" class="absolute top-4 right-4 text-primary hover:text-accent text-2xl font-bold">&times;</button>
+          <h2 class="text-white text-3xl font-bold mb-6">Order Online</h2>
+          <form id="order-form" class="flex flex-col gap-4 max-h-[70vh] overflow-y-auto">
+            <div>
+              <label for="customer-name" class="block text-accent mb-2 text-sm">Full Name</label>
+              <input type="text" id="customer-name" name="customer-name" required
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="John Doe">
+            </div>
+            <div>
+              <label for="customer-email" class="block text-accent mb-2 text-sm">Email Address</label>
+              <input type="email" id="customer-email" name="customer-email" required
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="john@example.com">
+            </div>
+            <div>
+              <label for="customer-phone" class="block text-accent mb-2 text-sm">Phone Number</label>
+              <input type="tel" id="customer-phone" name="customer-phone" required
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="(555) 123-4567">
+            </div>
+            <div>
+              <label for="delivery-address" class="block text-accent mb-2 text-sm">Delivery Address</label>
+              <textarea id="delivery-address" name="delivery-address" rows="3" required
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="123 Main St, City, State, ZIP"></textarea>
+            </div>
+            <div>
+              <label class="block text-accent mb-2 text-sm">Select Items</label>
+              <div class="max-h-40 overflow-y-auto border border-secondary rounded-lg p-2 bg-secondary/20">
+                <label class="flex items-center gap-2 mb-2">
+                  <input type="checkbox" name="menu-item" value="Pan-Seared Scallops" class="form-checkbox text-primary">
+                  <span class="text-white">Pan-Seared Scallops - $32</span>
+                </label>
+                <label class="flex items-center gap-2 mb-2">
+                  <input type="checkbox" name="menu-item" value="Citrus-Glazed Salmon" class="form-checkbox text-primary">
+                  <span class="text-white">Citrus-Glazed Salmon - $28</span>
+                </label>
+                <label class="flex items-center gap-2 mb-2">
+                  <input type="checkbox" name="menu-item" value="Dark Chocolate Raspberry Tart" class="form-checkbox text-primary">
+                  <span class="text-white">Dark Chocolate Raspberry Tart - $14</span>
+                </label>
+                <label class="flex items-center gap-2 mb-2">
+                  <input type="checkbox" name="menu-item" value="Truffle Risotto" class="form-checkbox text-primary">
+                  <span class="text-white">Truffle Risotto - $26</span>
+                </label>
+              </div>
+            </div>
+            <div>
+              <label for="order-notes" class="block text-accent mb-2 text-sm">Additional Notes</label>
+              <textarea id="order-notes" name="order-notes" rows="3"
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-2 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="Any dietary restrictions or special requests?"></textarea>
+            </div>
+            <button type="submit"
+              class="mt-4 bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg transition-colors hover-scale">
+              Place Order
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Chef's Story Section -->
+      <div class="py-20 px-4 relative overflow-hidden reveal-on-scroll">
+        <div class="absolute inset-0 bg-gradient-to-br from-indigo-900/20 via-purple-900/20 to-pink-900/20"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.03"%3E%3Cpath d="M40 40c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm20 0c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <!-- Chef's Image -->
+            <div class="relative group">
+              <div class="absolute inset-0 bg-gradient-to-br from-amber-400/20 to-purple-400/20 rounded-3xl blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+              <div class="relative bg-gradient-to-br from-slate-800/50 to-gray-900/50 backdrop-blur-sm rounded-3xl overflow-hidden border border-amber-400/20 group-hover:border-amber-400/40 transition-all duration-500">
+                <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=600&h=700&fit=crop" 
+                     alt="Chef Antoine" class="w-full h-[500px] object-cover opacity-90 group-hover:opacity-100 transition-opacity duration-500" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6">
+                  <div class="bg-black/40 backdrop-blur-sm rounded-2xl p-6 border border-amber-400/30">
+                    <h3 class="text-white text-2xl font-bold mb-2">Chef Antoine Dubois</h3>
+                    <p class="text-amber-400 font-semibold mb-2">Executive Chef & Owner</p>
+                    <div class="flex items-center space-x-4 text-sm text-gray-300">
+                      <span>🏆 James Beard Winner</span>
+                      <span>⭐ Michelin Trained</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chef's Story Content -->
+            <div class="space-y-8">
+              <div>
+                <span class="text-amber-400 font-medium tracking-[0.2em] uppercase text-sm">Master Chef</span>
+                <h2 class="text-white text-4xl md:text-5xl font-bold leading-tight mt-4 mb-6">
+                  <span class="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
+                    Culinary Artistry
+                  </span>
+                  <br />
+                  <span class="text-white">Meets Passion</span>
+                </h2>
+                <div class="w-32 h-0.5 bg-gradient-to-r from-amber-400 to-transparent mb-8"></div>
+              </div>
+
+              <div class="space-y-6 text-gray-300 leading-relaxed">
+                <p class="text-lg">
+                  Born in Lyon, France, Chef Antoine Dubois discovered his passion for cooking at the age of 12 in his grandmother's kitchen. After training under Michelin-starred chefs in Paris and New York, he brings over two decades of culinary excellence to The Gilded Spoon.
+                </p>
+                <p>
+                  "Cooking is not just about feeding the body, but nourishing the soul. Every dish tells a story, every flavor evokes an emotion. At The Gilded Spoon, we create memories that last a lifetime."
+                </p>
+              </div>
+
+              <!-- Chef's Achievements -->
+              <div class="grid grid-cols-2 gap-6">
+                <div class="bg-gradient-to-br from-slate-800/30 to-gray-900/30 backdrop-blur-sm rounded-2xl p-6 border border-amber-400/20 text-center">
+                  <div class="text-3xl font-bold text-amber-400 mb-2">20+</div>
+                  <div class="text-white font-semibold mb-1">Years Experience</div>
+                  <div class="text-gray-400 text-sm">Michelin-starred kitchens</div>
+                </div>
+                <div class="bg-gradient-to-br from-slate-800/30 to-gray-900/30 backdrop-blur-sm rounded-2xl p-6 border border-amber-400/20 text-center">
+                  <div class="text-3xl font-bold text-amber-400 mb-2">15</div>
+                  <div class="text-white font-semibold mb-1">Awards Won</div>
+                  <div class="text-gray-400 text-sm">International recognition</div>
+                </div>
+                <div class="bg-gradient-to-br from-slate-800/30 to-gray-900/30 backdrop-blur-sm rounded-2xl p-6 border border-amber-400/20 text-center">
+                  <div class="text-3xl font-bold text-amber-400 mb-2">3</div>
+                  <div class="text-white font-semibold mb-1">Cookbooks</div>
+                  <div class="text-gray-400 text-sm">Bestselling author</div>
+                </div>
+                <div class="bg-gradient-to-br from-slate-800/30 to-gray-900/30 backdrop-blur-sm rounded-2xl p-6 border border-amber-400/20 text-center">
+                  <div class="text-3xl font-bold text-amber-400 mb-2">50K+</div>
+                  <div class="text-white font-semibold mb-1">Happy Guests</div>
+                  <div class="text-gray-400 text-sm">Unforgettable experiences</div>
+                </div>
+              </div>
+
+              <!-- Chef's Philosophy -->
+              <div class="bg-gradient-to-r from-amber-400/10 to-yellow-400/10 backdrop-blur-sm rounded-2xl p-8 border border-amber-400/30">
+                <h3 class="text-white text-xl font-bold mb-4 flex items-center">
+                  <span class="text-amber-400 text-2xl mr-3">💭</span>
+                  Chef's Philosophy
+                </h3>
+                <blockquote class="text-gray-300 italic text-lg leading-relaxed">
+                  "True culinary excellence comes from respecting ingredients, honoring traditions, and never stopping the pursuit of perfection. Every plate that leaves our kitchen carries a piece of our soul."
+                </blockquote>
+                <div class="mt-4 text-right">
+                  <cite class="text-amber-400 font-semibold">— Chef Antoine Dubois</cite>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reservations Section -->
+      <div id="reservations" class="py-16 px-4 bg-dark/50 rounded-lg my-8 reveal-on-scroll">
+        <div class="max-w-4xl mx-auto">
+          <div class="text-center mb-12">
+            <span class="text-primary font-medium tracking-widest uppercase text-sm">Book Your Table</span>
+            <h2 class="text-white text-3xl md:text-4xl font-bold leading-tight tracking-[-0.015em] mt-2">Make a
+              Reservation</h2>
+            <div class="w-20 h-1 bg-primary mx-auto mt-4"></div>
+          </div>
+
+          <form id="reservation-form" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
+            <div>
+              <label for="name" class="block text-accent mb-2 text-sm">Full Name</label>
+              <input type="text" id="name" name="name" required
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="Your Full Name">
+            </div>
+            <div>
+              <label for="email" class="block text-accent mb-2 text-sm">Email Address</label>
+              <input type="email" id="email" name="email" required
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="you@example.com">
+            </div>
+            <div>
+              <label for="date" class="block text-accent mb-2 text-sm">Date</label>
+              <input type="date" id="date" name="date" required
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                style="color-scheme: dark;">
+            </div>
+            <div>
+              <label for="time" class="block text-accent mb-2 text-sm">Time</label>
+              <select id="time" name="time" required
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary">
+                <option>5:00 PM</option>
+                <option>6:00 PM</option>
+                <option>7:00 PM</option>
+                <option>8:00 PM</option>
+                <option>9:00 PM</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label for="guests" class="block text-accent mb-2 text-sm">Number of Guests</label>
+              <select id="guests" name="guests" required
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary">
+                <option>1 Person</option>
+                <option selected>2 People</option>
+                <option>3 People</option>
+                <option>4 People</option>
+                <option>5 People</option>
+                <option>6+ People</option>
+              </select>
+            </div>
+            <div class="md:col-span-2">
+              <label for="notes" class="block text-accent mb-2 text-sm">Special Requests (Optional)</label>
+              <textarea id="notes" name="notes" rows="4"
+                class="w-full bg-secondary/20 border border-secondary rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="e.g., dietary restrictions, celebrating an anniversary"></textarea>
+            </div>
+            <div class="md:col-span-2 text-center">
+              <button type="submit"
+                class="mt-4 w-full md:w-auto bg-primary hover:bg-primary/90 text-white font-bold py-3 px-12 rounded-lg transition-colors hover-scale">
+                Reserve Now
+              </button>
+            </div>
+          </form>
+          <div id="reservation-success" class="hidden text-center mt-6 p-4 bg-green-500/20 text-green-300 rounded-lg animate-fade-in">
+            <div class="flex items-center justify-center mb-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              <p class="font-bold">Thank you! Your reservation has been received.</p>
+            </div>
+            <p>We look forward to seeing you. A confirmation email will be sent shortly.</p>
+          </div>
+        </div>
+      </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Premium Experiences Section -->
+          <div class="py-20 px-4 relative overflow-hidden reveal-on-scroll">
+            <!-- Luxury Background -->
+            <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-gray-900 to-black opacity-95"></div>
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23ffffff" fill-opacity="0.02"%3E%3Ccircle cx="30" cy="30" r="2"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30"></div>
+            
+            <div class="relative z-10">
+              <div class="text-center mb-16">
+                <span class="text-amber-400 font-medium tracking-[0.2em] uppercase text-sm">Exclusive Experiences</span>
+                <h2 class="text-white text-4xl md:text-5xl font-bold leading-tight mt-4 mb-6">
+                  <span class="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
+                    Culinary Masterpieces
+                  </span>
+                </h2>
+                <div class="w-32 h-0.5 bg-gradient-to-r from-transparent via-amber-400 to-transparent mx-auto mb-6"></div>
+                <p class="text-gray-300 max-w-3xl mx-auto text-lg leading-relaxed">
+                  Immerse yourself in extraordinary dining experiences crafted by our Michelin-trained culinary team
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Wine Pairing Experience -->
+                <div class="group relative bg-gradient-to-br from-slate-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-amber-400/20 hover:border-amber-400/40 transition-all duration-500 hover:transform hover:scale-105">
+                  <div class="absolute inset-0 bg-gradient-to-br from-amber-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div class="relative">
+                    <div class="h-64 bg-gradient-to-br from-amber-900/30 to-red-900/30 relative overflow-hidden">
+                      <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500&h=300&fit=crop" 
+                           alt="Wine Pairing" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                      <div class="absolute top-4 right-4 bg-amber-400 text-black text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                        FRIDAYS
+                      </div>
+                      <div class="absolute bottom-4 left-4">
+                        <div class="flex items-center space-x-1">
+                          <span class="text-amber-400 text-2xl">★</span>
+                          <span class="text-white font-semibold">Sommelier Selected</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-8">
+                      <h3 class="text-white text-2xl font-bold mb-3 group-hover:text-amber-400 transition-colors">
+                        Wine Pairing Journey
+                      </h3>
+                      <p class="text-gray-300 mb-6 leading-relaxed">
+                        A sophisticated five-course tasting menu with expertly curated wine pairings from our award-winning cellar
+                      </p>
+                      <div class="flex items-center justify-between mb-4">
+                        <div>
+                          <span class="text-amber-400 text-3xl font-bold">$125</span>
+                          <span class="text-gray-400 text-sm ml-1">per person</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                          <span class="text-amber-400 text-sm">★★★★★</span>
+                        </div>
+                      </div>
+                      <button class="w-full bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-black font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-amber-400/25">
+                        Reserve Experience
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Chef's Table Experience -->
+                <div class="group relative bg-gradient-to-br from-slate-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-amber-400/20 hover:border-amber-400/40 transition-all duration-500 hover:transform hover:scale-105">
+                  <div class="absolute inset-0 bg-gradient-to-br from-amber-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div class="relative">
+                    <div class="h-64 bg-gradient-to-br from-orange-900/30 to-red-900/30 relative overflow-hidden">
+                      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&h=300&fit=crop" 
+                           alt="Chef's Table" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                      <div class="absolute top-4 right-4 bg-red-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg animate-pulse">
+                        EXCLUSIVE
+                      </div>
+                      <div class="absolute bottom-4 left-4">
+                        <div class="flex items-center space-x-1">
+                          <span class="text-amber-400 text-2xl">👨‍🍳</span>
+                          <span class="text-white font-semibold">Chef Antoine</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-8">
+                      <h3 class="text-white text-2xl font-bold mb-3 group-hover:text-amber-400 transition-colors">
+                        Chef's Table Mastery
+                      </h3>
+                      <p class="text-gray-300 mb-6 leading-relaxed">
+                        An intimate culinary theater where Chef Antoine crafts a personalized tasting menu before your eyes
+                      </p>
+                      <div class="flex items-center justify-between mb-4">
+                        <div>
+                          <span class="text-amber-400 text-3xl font-bold">$195</span>
+                          <span class="text-gray-400 text-sm ml-1">per person</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                          <span class="text-xs bg-amber-400/20 text-amber-400 px-2 py-1 rounded-full">6 seats only</span>
+                        </div>
+                      </div>
+                      <button class="w-full bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-black font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-amber-400/25">
+                        Book Private Experience
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Seasonal Tasting Menu -->
+                <div class="group relative bg-gradient-to-br from-slate-800/50 to-gray-900/50 backdrop-blur-sm rounded-2xl overflow-hidden border border-amber-400/20 hover:border-amber-400/40 transition-all duration-500 hover:transform hover:scale-105">
+                  <div class="absolute inset-0 bg-gradient-to-br from-amber-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div class="relative">
+                    <div class="h-64 bg-gradient-to-br from-green-900/30 to-emerald-900/30 relative overflow-hidden">
+                      <img src="https://images.unsplash.com/photo-1605655293168-0235eac3f255?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=500&h=300&fit=crop" 
+                           alt="Seasonal Menu" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
+                      <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                      <div class="absolute top-4 right-4 bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                        SEASONAL
+                      </div>
+                      <div class="absolute bottom-4 left-4">
+                        <div class="flex items-center space-x-1">
+                          <span class="text-amber-400 text-2xl">🌿</span>
+                          <span class="text-white font-semibold">Farm to Table</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="p-8">
+                      <h3 class="text-white text-2xl font-bold mb-3 group-hover:text-amber-400 transition-colors">
+                        Seasonal Symphony
+                      </h3>
+                      <p class="text-gray-300 mb-6 leading-relaxed">
+                        A celebration of seasonal ingredients sourced from local farms, crafted into an 8-course culinary journey
+                      </p>
+                      <div class="flex items-center justify-between mb-4">
+                        <div>
+                          <span class="text-amber-400 text-3xl font-bold">$165</span>
+                          <span class="text-gray-400 text-sm ml-1">per person</span>
+                        </div>
+                        <div class="flex items-center space-x-1">
+                          <span class="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-1 rounded-full">Sustainable</span>
+                        </div>
+                      </div>
+                      <button class="w-full bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-black font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-amber-400/25">
+                        Discover Menu
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Awards & Recognition -->
+              <div class="bg-gradient-to-r from-slate-800/30 to-gray-900/30 backdrop-blur-sm rounded-2xl p-8 border border-amber-400/20">
+                <div class="text-center mb-8">
+                  <h3 class="text-white text-2xl font-bold mb-4">Awards & Recognition</h3>
+                  <div class="flex flex-wrap justify-center items-center gap-8">
+                    <div class="flex items-center space-x-2">
+                      <span class="text-amber-400 text-3xl">🏆</span>
+                      <div>
+                        <p class="text-white font-semibold">James Beard Award</p>
+                        <p class="text-gray-400 text-sm">Outstanding Restaurant 2023</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-amber-400 text-3xl">⭐</span>
+                      <div>
+                        <p class="text-white font-semibold">Michelin Guide</p>
+                        <p class="text-gray-400 text-sm">Recommended 2024</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-amber-400 text-3xl">🍷</span>
+                      <div>
+                        <p class="text-white font-semibold">Wine Spectator</p>
+                        <p class="text-gray-400 text-sm">Award of Excellence</p>
+                      </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                      <span class="text-amber-400 text-3xl">🌟</span>
+                      <div>
+                        <p class="text-white font-semibold">AAA Five Diamond</p>
+                        <p class="text-gray-400 text-sm">Luxury Dining</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- VIP Membership Section -->
+          <div class="py-16 px-4 rounded-lg my-8 reveal-on-scroll" style="background-color: #654332;">
+            
+            <div class="relative z-10 max-w-4xl mx-auto">
+              <div class="text-center mb-12">
+                <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-amber-400/20 to-yellow-400/20 backdrop-blur-sm rounded-full px-6 py-2 border border-amber-400/30 mb-6">
+                  <span class="text-amber-400 text-xl">👑</span>
+                  <span class="text-amber-400 font-medium tracking-widest uppercase text-sm">Exclusive Membership</span>
+                </div>
+                <h2 class="text-white text-4xl md:text-5xl font-bold leading-tight mb-6">
+                  <span class="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 bg-clip-text text-transparent">
+                    The Golden Circle
+                  </span>
+                </h2>
+                <p class="text-gray-300 max-w-3xl mx-auto text-lg leading-relaxed mb-8">
+                  Join our exclusive membership program and unlock a world of culinary privileges, priority reservations, and personalized dining experiences
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Priority Access -->
+                <div class="bg-secondary/40 p-6 rounded-lg border border-secondary hover-scale reveal-on-scroll text-center">
+                  <div class="w-16 h-16 mx-auto mb-4 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M12 8v13m0-13V6a4 4 0 00-4-4H8.8a4 4 0 00-4 4v12h10.2zm-8 13a4 4 0 104 4h2a4 4 0 104-4m-6 4v-7.5" />
+                    </svg>
+                  </div>
+                  <h3 class="text-white text-xl font-bold mb-3">Priority Reservations</h3>
+                  <p class="text-accent text-sm leading-relaxed">Skip the waitlist with guaranteed table availability and first access to special events</p>
+                </div>
+
+                <!-- Exclusive Events -->
+                <div class="bg-secondary/40 p-6 rounded-lg border border-secondary hover-scale reveal-on-scroll text-center">
+                  <div class="w-16 h-16 mx-auto mb-4 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M21 15.5458C20.4771 15.5458 19.9542 15.6972 19.5 16C18.5917 16.6056 17.4083 16.6056 16.5 16C15.5917 15.3944 14.4083 15.3944 13.5 16C12.5917 16.6056 11.4083 16.6056 10.5 16C9.59167 15.3944 8.40833 15.3944 7.5 16C6.59167 16.6056 5.40833 16.6056 4.5 16C4.04584 15.6972 3.52292 15.5458 3 15.5458M21 10.5458C20.4771 10.5458 19.9542 10.6972 19.5 11C18.5917 11.6056 17.4083 11.6056 16.5 11C15.5917 10.3944 14.4083 10.3944 13.5 11C12.5917 11.6056 11.4083 11.6056 10.5 11C9.59167 10.3944 8.40833 10.3944 7.5 11C6.59167 11.6056 5.40833 11.6056 4.5 11C4.04584 10.6972 3.52292 10.5458 3 10.5458M21 5.54578C20.4771 5.54578 19.9542 5.69721 19.5 6C18.5917 6.60557 17.4083 6.60557 16.5 6C15.5917 5.39443 14.4083 5.39443 13.5 6C12.5917 6.60557 11.4083 6.60557 10.5 6C9.59167 5.39443 8.40833 5.39443 7.5 6C6.59167 6.60557 5.40833 6.60557 4.5 6C4.04584 5.69721 3.52292 5.54578 3 5.54578" />
+                    </svg>
+                  </div>
+                  <h3 class="text-white text-xl font-bold mb-3">Exclusive Events</h3>
+                  <p class="text-accent text-sm leading-relaxed">Members-only wine tastings, chef collaborations, and seasonal menu previews</p>
+                </div>
+
+                <!-- Personal Concierge -->
+                <div class="bg-secondary/40 p-6 rounded-lg border border-secondary hover-scale reveal-on-scroll text-center">
+                  <div class="w-16 h-16 mx-auto mb-4 text-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                        d="M17.8 19.2L16 11L14.2 19.2M2.8 18C3.79411 18 4.6 17.1941 4.6 16.2C4.6 15.2059 3.79411 14.4 2.8 14.4C1.80589 14.4 1 15.2059 1 16.2C1 17.1941 1.80589 18 2.8 18ZM2.8 14.4V7.20001C2.8 6.20589 3.60589 5.40001 4.6 5.40001H7.3M14.2 5.40001H16.9C17.8941 5.40001 18.7 6.20589 18.7 7.20001V11M22.2 16.2C22.2 17.1941 21.3941 18 20.4 18C19.4059 18 18.6 17.1941 18.6 16.2C18.6 15.2059 19.4059 14.4 20.4 14.4C21.3941 14.4 22.2 15.2059 22.2 16.2Z" />
+                    </svg>
+                  </div>
+                  <h3 class="text-white text-xl font-bold mb-3">Personal Concierge</h3>
+                  <p class="text-accent text-sm leading-relaxed">Dedicated dining concierge for personalized menu recommendations and special requests</p>
+                </div>
+              </div>
+
+              <!-- Membership Form -->
+              <div class="bg-secondary/50 p-8 rounded-lg border border-secondary">
+                <div class="text-center mb-8">
+                  <h3 class="text-white text-2xl font-bold mb-2">Apply for Membership</h3>
+                  <p class="text-gray-300">Limited to 100 members annually</p>
+                </div>
+                
+                <div id="membership-container">
+                  <form id="membership-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <input type="text" name="firstName" placeholder="First Name" required
+                        class="w-full bg-slate-800/50 border border-amber-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300" />
+                    </div>
+                    <div>
+                      <input type="text" name="lastName" placeholder="Last Name" required
+                        class="w-full bg-slate-800/50 border border-amber-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300" />
+                    </div>
+                    <div>
+                      <input type="email" name="email" placeholder="Email Address" required
+                        class="w-full bg-slate-800/50 border border-amber-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300" />
+                    </div>
+                    <div>
+                      <input type="tel" name="phone" placeholder="Phone Number" required
+                        class="w-full bg-slate-800/50 border border-amber-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300" />
+                    </div>
+                    <div class="md:col-span-2">
+                      <textarea name="interests" placeholder="Tell us about your dining preferences and interests..." rows="3"
+                        class="w-full bg-slate-800/50 border border-amber-400/30 rounded-xl px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:border-transparent transition-all duration-300 resize-none"></textarea>
+                    </div>
+                    <div class="md:col-span-2 text-center">
+                      <button type="submit"
+                        class="bg-gradient-to-r from-amber-400 to-yellow-500 hover:from-amber-500 hover:to-yellow-600 text-black font-bold py-4 px-12 rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-amber-400/25 text-lg">
+                        Apply for Golden Circle
+                      </button>
+                    </div>
+                  </form>
+                  <div id="membership-success" class="hidden text-center mt-6">
+                    <div class="bg-emerald-500/20 border border-emerald-500/30 rounded-xl p-4">
+                      <p class="text-emerald-400 font-semibold">Application submitted successfully!</p>
+                      <p class="text-gray-300 text-sm mt-1">We'll review your application and contact you within 48 hours.</p>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="text-center mt-6">
+                  <p class="text-gray-400 text-sm">
+                    Membership fee: $500 annually • Includes $200 dining credit • Cancel anytime
+                  </p>
+                </div>
+              </div>
+              </div>
+              </div>
+              </div>
+              </div>
+
+                 <!-- Restaurant Gallery Section -->
+          <section class="gallery-section modern-section">
+            <div class="section-header">
+              <span class="section-label">Visual Journey</span>
+              <h2 class="section-title">Restaurant Gallery</h2>
+              <div class="section-divider"></div>
+              <p class="section-desc">Experience the elegance and ambiance of The Gilded Spoon through our curated gallery</p>
+            </div>
+            <div class="gallery-grid">
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&h=300&fit=crop" alt="Restaurant Interior" />
+                <div class="gallery-card-info">
+                  <h3>Elegant Dining Room</h3>
+                  <p>Sophisticated atmosphere for memorable evenings</p>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D?w=400&h=300&fit=crop" alt="Signature Dish" />
+                <div class="gallery-card-info">
+                  <h3>Culinary Artistry</h3>
+                  <p>Each dish is a masterpiece of flavor and presentation</p>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&h=300&fit=crop" alt="Wine Collection" />
+                <div class="gallery-card-info">
+                  <h3>Premium Wine Collection</h3>
+                  <p>Carefully curated wines from around the world</p>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&h=300&fit=crop" alt="Chef at Work" />
+                <div class="gallery-card-info">
+                  <h3>Chef in Action</h3>
+                  <p>Watch culinary magic happen in our open kitchen</p>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1551632436-cbf8dd35adfa?w=400&h=300&fit=crop" alt="Private Dining" />
+                <div class="gallery-card-info">
+                  <h3>Private Dining</h3>
+                  <p>Intimate spaces for special celebrations</p>
+                </div>
+              </div>
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1578474846511-04ba529f0b88?w=400&h=300&fit=crop" alt="Dessert Creation" />
+                <div class="gallery-card-info">
+                  <h3>Dessert Perfection</h3>
+                  <p>Sweet endings to your culinary journey</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Wine & Cocktails Section -->
+          <section class="modern-section brown-section drinks-showcase-section">
+            <div class="section-header">
+              <span class="section-label">Wine & Cocktails</span>
+              <h2 class="section-title">Signature Drinks</h2>
+              <div class="section-divider"></div>
+              <p class="section-desc">A curated gallery of our most exquisite wines and cocktails. Swipe to discover your next favorite.</p>
+            </div>
+            <div class="drinks-showcase-scroll">
+              <div class="drinks-showcase">
+                <div class="drink-showcase-card">
+                  <img src="https://images.unsplash.com/photo-1608392260827-cafc29b43c10?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Q2glQzMlQTJ0ZWF1JTIwTWFyZ2F1eCUyMDIwMTUlMjBXaW5lfGVufDB8fDB8fHww?w=500&h=350&fit=crop" alt="Château Margaux 2015" />
+                  <div class="drink-showcase-info">
+                    <h4>Château Margaux 2015</h4>
+                    <span class="drink-type">Wine</span>
+                    <p>Bordeaux, France</p>
+                  </div>
+                </div>
+                <div class="drink-showcase-card">
+                  <img src="https://images.unsplash.com/photo-1587223962281-365b9c129fcb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8R29sZGVuJTIwU3Bvb24lMjBNYXJ0aW5pJTIwQ29ja3RhaWx8ZW58MHx8MHx8fDA%3D?w=auto&h=auto&fit=contain" alt="Golden Spoon Martini" />
+                  <div class="drink-showcase-info">
+                    <h4>Golden Spoon Martini</h4>
+                    <span class="drink-type">Cocktail</span>
+                    <p>Gin, elderflower, champagne, gold leaf</p>
+                  </div>
+                </div>
+                <div class="drink-showcase-card">
+                  <img src="https://images.unsplash.com/photo-1640299568507-40a86510d29e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Nnx8WWFtYXpha2klMjAxOCUyMFllYXIlMjBXaGlza3l8ZW58MHx8MHx8fDA%3D?w=500&h=350&fit=crop" alt="Yamazaki 18 Year" />
+                  <div class="drink-showcase-info">
+                    <h4>Yamazaki 18 Year</h4>
+                    <span class="drink-type">Whisky</span>
+                    <p>Japan - Single Malt</p>
+                  </div>
+                </div>
+                <div class="drink-showcase-card">
+                  <img src="https://cdn.pixabay.com/photo/2020/06/21/02/31/wine-5323009_1280.jpg?w=500&h=350&fit=crop" alt="Opus One 2018" />
+                  <div class="drink-showcase-info">
+                    <h4>Opus One 2018</h4>
+                    <span class="drink-type">Wine</span>
+                    <p>Napa Valley, USA</p>
+                  </div>
+                </div>
+                <div class="drink-showcase-card">
+                  <img src="https://images.unsplash.com/photo-1686550994742-84899ef1dd74?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTl8fHNtb2tlZCUyMG9sZCUyMGZhc2hpb25lZCUyMGNvY2t0YWlsfGVufDB8fDB8fHww?w=500&h=350&fit=crop" alt="Smoked Old Fashioned" />
+                  <div class="drink-showcase-info">
+                    <h4>Smoked Old Fashioned</h4>
+                    <span class="drink-type">Cocktail</span>
+                    <p>Bourbon, maple syrup, bitters, smoke</p>
+                  </div>
+                </div>
+                <div class="drink-showcase-card">
+                  <img src="https://images.unsplash.com/photo-1650654978815-ad3ee616b1f2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8TGF2ZW5kZXIlMjBCZWUncyUyMEtuZWVzJTIwQ29ja3RhaWx8ZW58MHx8MHx8fDA%3D?w=500&h=350&fit=crop" alt="Lavender Bee's Knees" />
+                  <div class="drink-showcase-info">
+                    <h4>Lavender Bee's Knees</h4>
+                    <span class="drink-type">Cocktail</span>
+                    <p>Gin, honey, lemon, lavender</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="section-action">
+              <button class="modern-btn">View Full Drinks Gallery</button>
+            </div>
+          </section>
+
+          <!-- Events & Private Dining Section -->
+          <section class="events-section modern-section">
+            <div class="section-header">
+              <span class="section-label">Special Occasions</span>
+              <h2 class="section-title">Events & Private Dining</h2>
+              <div class="section-divider"></div>
+              <p class="section-desc">Create unforgettable memories with our bespoke event planning and private dining services</p>
+            </div>
+            <div class="events-grid">
+              <div class="event-card">
+                <h3>Wedding Receptions</h3>
+                <p>Celebrate your special day with an elegant reception for up to 150 guests in our enchanting venue</p>
+                <ul>
+                  <li>Personalized menu design</li>
+                  <li>Dedicated event coordinator</li>
+                  <li>Floral arrangements included</li>
+                </ul>
+                <span>Starting at $200/person</span>
+              </div>
+              <div class="event-card">
+                <h3>Corporate Events</h3>
+                <p>Impress clients and colleagues with sophisticated business dining experiences in our executive spaces</p>
+                <ul>
+                  <li>AV equipment included</li>
+                  <li>Professional presentation setup</li>
+                  <li>Custom catering options</li>
+                </ul>
+                <span>Starting at $125/person</span>
+              </div>
+              <div class="event-card">
+                <h3>Birthday Celebrations</h3>
+                <p>Make birthdays extraordinary with personalized menus and special touches that create magical moments</p>
+                <ul>
+                  <li>Custom birthday cake</li>
+                  <li>Special decorations</li>
+                  <li>Surprise elements</li>
+                </ul>
+                <span>Starting at $85/person</span>
+              </div>
+            </div>
+            <div class="section-action">
+              <button class="modern-btn">Plan Your Event</button>
+              <button class="modern-btn outline ml-8">Download Event Guide</button>
+            </div>
+            <div class="event-contact">
+              <p>For personalized event planning, contact our events team at <span>events@gildedspoon.com</span> or <span>(555) 123-EVENTS</span></p>
+            </div>
+          </section>
+
+          <!-- Location & Hours Section -->
+          <section class="location-section modern-section">
+            <div class="section-header">
+              <span class="section-label">Visit Us</span>
+              <h2 class="section-title">Location & Hours</h2>
+              <div class="section-divider"></div>
+              <p class="section-desc">Find us in the heart of downtown, where culinary excellence meets urban sophistication</p>
+            </div>
+            <div class="location-grid">
+              <div class="location-info">
+                <div class="info-card">
+                  <h3>Our Address</h3>
+                  <p><span>123 Gourmet Boulevard</span><br>Downtown District<br>New York, NY 10001</p>
+                  <ul>
+                    <li>Valet parking available</li>
+                    <li>Wheelchair accessible</li>
+                  </ul>
+                </div>
+                <div class="info-card">
+                  <h3>Hours of Operation</h3>
+                  <ul>
+                    <li>Monday - Thursday: <span>5:00 PM - 10:00 PM</span></li>
+                    <li>Friday - Saturday: <span>5:00 PM - 11:00 PM</span></li>
+                    <li>Sunday: <span>4:00 PM - 9:00 PM</span></li>
+                  </ul>
+                  <p class="note">Holiday hours may vary</p>
+                </div>
+                <div class="info-card">
+                  <h3>Contact Information</h3>
+                  <ul>
+                    <li>Phone: <span>(555) 123-4567</span></li>
+                    <li>Reservations: <span>reservations@gildedspoon.com</span></li>
+                    <li>Private Events: <span>events@gildedspoon.com</span></li>
+                  </ul>
+                </div>
+              </div>
+              <div class="location-map">
+                <h3>Find Us Here Downtown Manhattan</h3>
+                <div class="map-placeholder" style="margin: 1.5rem 0;">
+                  <iframe
+                    src="https://www.google.com/maps?q=Downtown+Manhattan,+New+York,+NY,+USA&output=embed"
+                    width="100%" height="400" style="border:0; border-radius: 1rem; min-width:300px; min-height:300px;"
+                    allowfullscreen=""
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                  <h4>Downtown Manhattan</h4>
+                  <p>Located in the vibrant heart of the city, easily accessible by subway, taxi, or car</p>
+                  <button class="modern-btn">Get Directions</button>
+                  <div class="map-details">
+                    <span>5 min from subway</span>
+                    <span>Valet available</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="section-action">
+              <div class="cta-card">
+                <h3>Ready to Experience Excellence?</h3>
+                <p>Join us for an unforgettable dining experience where every detail is crafted to perfection</p>
+                <button class="modern-btn">Make a Reservation</button>
+              </div>
+            </div>
+          </section>
+
+       <!-- Footer -->
+      <!-- Premium Footer -->
+      <footer class="relative overflow-hidden reveal-on-scroll">
+        <div class="absolute inset-0 bg-gradient-to-br from-black via-gray-900 to-slate-900"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%23fbbf24" fill-opacity="0.02"%3E%3Cpolygon points="60,0 90,30 90,90 60,120 30,90 30,30"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-30"></div>
+        
+        <div class="relative z-10 max-w-[1200px] mx-auto px-4">
+          <!-- Main Footer Content -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-12 py-16">
+            <!-- Brand Section -->
+            <div class="md:col-span-2">
+              <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 bg-gradient-to-br from-amber-400 to-yellow-500 rounded-full flex items-center justify-center">
+                  <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-6 h-6">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M39.475 21.6262C40.358 21.4363 40.6863 21.5589 40.7581 21.5934C40.7876 21.655 40.8547 21.857 40.8082 22.3336C40.7408 23.0255 40.4502 24.0046 39.8572 25.2301C38.6799 27.6631 36.5085 30.6631 33.5858 33.5858C30.6631 36.5085 27.6632 38.6799 25.2301 39.8572C24.0046 40.4502 23.0255 40.7407 22.3336 40.8082C21.8571 40.8547 21.6551 40.7875 21.5934 40.7581C21.5589 40.6863 21.4363 40.358 21.6262 39.475C21.8562 38.4054 22.4689 36.9657 23.5038 35.2817C24.7575 33.2417 26.5497 30.9744 28.7621 28.762C30.9744 26.5497 33.2417 24.7574 35.2817 23.5037C36.9657 22.4689 38.4054 21.8562 39.475 21.6262ZM4.41189 29.2403L18.7597 43.5881C19.8813 44.7097 21.4027 44.9179 22.7217 44.7893C24.0585 44.659 25.5148 44.1631 26.9723 43.4579C29.9052 42.0387 33.2618 39.5667 36.4142 36.4142C39.5667 33.2618 42.0387 29.9052 43.4579 26.9723C44.1631 25.5148 44.659 24.0585 44.7893 22.7217C44.9179 21.4027 44.7097 19.8813 43.5881 18.7597L29.2403 4.41187C27.8527 3.02428 25.8765 3.02573 24.2861 3.36776C22.6081 3.72863 20.7334 4.58419 18.8396 5.74801C16.4978 7.18716 13.9881 9.18353 11.5858 11.5858C9.18354 13.988 7.18717 16.4978 5.74802 18.8396C4.58421 20.7334 3.72865 22.6081 3.36778 24.2861C3.02574 25.8765 3.02429 27.8527 4.41189 29.2403Z"
+                      fill="currentColor" class="text-black"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-white text-2xl font-bold">The Gilded Spoon</h3>
+                  <p class="text-amber-400 text-sm font-medium">Culinary Excellence Since 2010</p>
+                </div>
+              </div>
+              <p class="text-gray-300 mb-6 leading-relaxed max-w-md">
+                Where culinary artistry meets refined elegance. Experience exceptional dining in an atmosphere of sophistication and warmth, crafted by our award-winning team.
+              </p>
+              
+              <!-- Awards Display -->
+              <div class="flex flex-wrap gap-4 mb-8">
+                <div class="flex items-center space-x-2 bg-gradient-to-r from-amber-400/10 to-yellow-400/10 backdrop-blur-sm rounded-full px-4 py-2 border border-amber-400/20">
+                  <span class="text-amber-400 text-lg">🏆</span>
+                  <span class="text-white text-sm font-medium">James Beard Award</span>
+                </div>
+                <div class="flex items-center space-x-2 bg-gradient-to-r from-amber-400/10 to-yellow-400/10 backdrop-blur-sm rounded-full px-4 py-2 border border-amber-400/20">
+                  <span class="text-amber-400 text-lg">⭐</span>
+                  <span class="text-white text-sm font-medium">Michelin Guide</span>
+                </div>
+              </div>
+
+              <!-- Social Media -->
+              <div class="flex gap-4">
+                <a href="#" class="w-12 h-12 bg-gradient-to-br from-slate-800 to-gray-900 rounded-full flex items-center justify-center border border-indigo-500/20 hover:border-indigo-500/40 transition-all duration-300 group">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256" class="text-gray-400 group-hover:text-blue-400 transition-colors">
+                    <path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="w-12 h-12 bg-gradient-to-br from-slate-800 to-gray-900 rounded-full flex items-center justify-center border border-indigo-500/20 hover:border-indigo-500/40 transition-all duration-300 group">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256" class="text-gray-400 group-hover:text-blue-400 transition-colors">
+                    <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="w-12 h-12 bg-gradient-to-br from-slate-800 to-gray-900 rounded-full flex items-center justify-center border border-indigo-500/20 hover:border-indigo-500/40 transition-all duration-300 group">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" fill="currentColor" viewBox="0 0 256 256" class="text-gray-400 group-hover:text-blue-400 transition-colors">
+                    <path d="M247.39,68.94A8,8,0,0,0,240,64H209.57A48.66,48.66,0,0,0,168.1,40a46.91,46.91,0,0,0-33.75,13.7A47.9,47.9,0,0,0,120,88v6.09C79.74,83.47,46.81,50.72,46.46,50.37a8,8,0,0,0-13.65,4.92c-4.31,47.79,9.57,79.77,22,98.18a110.93,110.93,0,0,0,21.88,24.2c-15.23,17.53-39.21,26.74-39.47,26.84a8,8,0,0,0-3.85,11.93c.75,1.12,3.75,5.05,11.08,8.72C53.51,229.7,65.48,232,80,232c70.67,0,129.72-54.42,135.75-124.44l29.91-29.9A8,8,0,0,0,247.39,68.94Zm-45,29.41a8,8,0,0,0-2.32,5.14C196,166.58,143.28,216,80,216c-10.56,0-18-1.4-23.22-3.08,11.51-6.25,27.56-17,37.88-32.48A8,8,0,0,0,92,169.08c-.47-.27-43.91-26.34-44-96,16,13,45.25,33.17,78.67,38.79A8,8,0,0,0,136,104V88a32,32,0,0,1,9.6-22.92A30.94,30.94,0,0,1,167.9,56c12.66.16,24.49,7.88,29.44,19.21A8,8,0,0,0,204.67,80h16Z"></path>
+                  </svg>
+                </a>
+                <a href="#" class="w-12 h-12 bg-gradient-to-br from-slate-800 to-gray-900 rounded-full flex items-center justify-center border border-indigo-500/20 hover:border-indigo-500/40 transition-all duration-300 group">
+                  <span class="text-gray-400 group-hover:text-blue-400 transition-colors font-bold text-sm">TikTok</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+              <h3 class="text-white text-lg font-bold mb-6 flex items-center">
+                <span class="w-1 h-6 bg-gradient-to-b from-blue-400 to-indigo-600 rounded-full mr-3"></span>
+                Quick Links
+              </h3>
+              <ul class="space-y-3">
+                <li><a href="#" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                  <span class="w-2 h-2 bg-blue-400/0 group-hover:bg-blue-400 rounded-full mr-3 transition-all duration-300"></span>
+                  Menu & Pricing
+                </a></li>
+                <li><a href="#" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                  <span class="w-2 h-2 bg-blue-400/0 group-hover:bg-blue-400 rounded-full mr-3 transition-all duration-300"></span>
+                  Reservations
+                </a></li>
+                <li><a href="#" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                  <span class="w-2 h-2 bg-blue-400/0 group-hover:bg-blue-400 rounded-full mr-3 transition-all duration-300"></span>
+                  Private Events
+                </a></li>
+                <li><a href="#" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                  <span class="w-2 h-2 bg-blue-400/0 group-hover:bg-blue-400 rounded-full mr-3 transition-all duration-300"></span>
+                  Chef's Table
+                </a></li>
+                <li><a href="#" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                  <span class="w-2 h-2 bg-blue-400/0 group-hover:bg-blue-400 rounded-full mr-3 transition-all duration-300"></span>
+                  Wine Collection
+                </a></li>
+                <li><a href="#" class="text-gray-300 hover:text-blue-400 transition-colors flex items-center group">
+                  <span class="w-2 h-2 bg-blue-400/0 group-hover:bg-blue-400 rounded-full mr-3 transition-all duration-300"></span>
+                  Gift Cards
+                </a></li>
+              </ul>
+            </div>
+
+            <!-- Policies (aligned vertically next to Quick Links) -->
+            <div>
+              <h3 class="text-white text-lg font-bold mb-6 flex items-center">
+                <span class="w-1 h-6 bg-gradient-to-b from-blue-600 to-indigo-800 rounded-full mr-3"></span>
+                Policies
+              </h3>
+              <ul class="space-y-3">
+                <li><a href="#" class="text-gray-300 hover:text-amber-400 transition-colors">Privacy Policy</a></li>
+                <li><a href="#" class="text-gray-300 hover:text-amber-400 transition-colors">Terms of Service</a></li>
+                <li><a href="#" class="text-gray-300 hover:text-amber-400 transition-colors">Accessibility</a></li>
+                <li><a href="#" class="text-gray-300 hover:text-amber-400 transition-colors">Careers</a></li>
+              </ul>
+            </div>
+
+            <div>
+              <!-- contact & hours column left intentionally for future content -->
+            </div>
+
+      <!-- Back to Top Button -->
+      <button id="back-to-top-button"
+        class="fixed bottom-8 right-8 bg-primary hover:bg-primary/90 text-white p-3 rounded-full shadow-lg hover:scale-110 z-50">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+        </svg>
+      </button>
+
+      <!-- JavaScript for interactivity -->
+      <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function () {
+          const mobileMenu = document.getElementById('mobile-menu');
+          mobileMenu.classList.toggle('hidden');
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+
+            const targetElement = document.querySelector(this.getAttribute('href'));
+            if (targetElement) {
+              targetElement.scrollIntoView({
+                behavior: 'smooth'
+              });
+            }
+          });
+        });
+      </script>
+
+      <!-- Modern UI/UX Animations and Effects -->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
+      <script src="animations.js"></script>
+      <script src="heroAnimations.js"></script>
+      <script src="site-animations.js"></script>
+      <script src="main.js" defer></script>
+    </div>
+  </div>
+</body>
+
+</html>
